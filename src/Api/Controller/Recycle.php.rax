@@ -35,11 +35,7 @@ class Recycle extends Controller {
         if(property_exists($role, 'name') && $role->name === 'ROLE_ADMIN'){
             $dir_recycle = $object->config('project.volume.dir.recycle');
             if(!$dir_recycle){
-                $url_volume = $object->config('project.dir.root') . 'Volume.json';
-                $data_volume = $object->data_read($url_volume);
-                d($data_volume);
-                d(File::exist($url_volume));
-                ddd($url_volume);
+                throw new Exception('project.dir.volume.dir.recycle not set in config (Volume.json)');
             }
             if(
                 $dir_recycle &&
