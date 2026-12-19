@@ -7,6 +7,7 @@ use Exception;
 use Package\Raxon\Account\Exception\AuthorizationException;
 use Package\Raxon\Account\Module\Permission;
 use Raxon\App;
+use Raxon\Exception\RecycleBinException;
 use Raxon\Exception\ErrorException;
 use Raxon\Exception\ObjectException;
 use Raxon\Exception\FileWriteException;
@@ -22,6 +23,7 @@ class Recycle extends Controller {
 
     /**
      * @throws ErrorException
+     * @throws RecycleBinException
      * @throws ObjectException
      * @throws AuthorizationException
      * @throws FileWriteException
@@ -35,7 +37,7 @@ class Recycle extends Controller {
         if(property_exists($role, 'name') && $role->name === 'ROLE_ADMIN'){
             $dir_recycle = $object->config('project.volume.dir.recycle');
             if(!$dir_recycle){
-                throw new Exception('project.dir.volume.dir.recycle not set in config (Volume.json)');
+                throw new RecycleBinException('project.dir.volume.dir.recycle not set in config (Volume.json)');
             }
             if(
                 $dir_recycle &&
