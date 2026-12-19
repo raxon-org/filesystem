@@ -4,9 +4,9 @@ namespace Domain\{{php.namespace.host($options.backend.host)}}\Controller;
 
 use Domain\{{php.namespace.host($options.backend.host)}}\Service\Recycle as Service;
 use Exception;
-use Package\Raxon\Filesystem\Exception\RecycleBinException;
 use Package\Raxon\Account\Exception\AuthorizationException;
 use Package\Raxon\Account\Module\Permission;
+use Package\Raxon\Filesystem\Exception\RecycleBinException;
 use Raxon\App;
 use Raxon\Exception\ErrorException;
 use Raxon\Exception\ObjectException;
